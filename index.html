@@ -1,0 +1,82 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skycast Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-sky="clear-day">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">☁</span>
+        <span>Skycast</span>
+      </div>
+
+      <div class="search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="text" placeholder="Search city…" autocomplete="off" aria-label="Search city" />
+        <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+      </div>
+
+      <div class="actions">
+        <button id="locate-btn" class="icon-btn" title="Use my location" aria-label="Use my location">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>
+        </button>
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button data-unit="C" class="active">°C</button>
+          <button data-unit="F">°F</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="status" class="status" hidden></div>
+
+    <main id="content" class="content" hidden>
+      <section class="card hero">
+        <div class="hero-top">
+          <div>
+            <h1 id="city">—</h1>
+            <p id="local-time" class="muted">—</p>
+          </div>
+          <div id="hero-icon" class="hero-icon"></div>
+        </div>
+        <div class="hero-temp">
+          <span id="temp">--</span><span class="deg">°</span>
+        </div>
+        <p id="condition" class="condition">—</p>
+        <p class="muted hero-sub">
+          H: <strong id="high">--</strong>° &nbsp;·&nbsp; L: <strong id="low">--</strong>° &nbsp;·&nbsp; Feels like <strong id="feels">--</strong>°
+        </p>
+      </section>
+
+      <section class="details">
+        <div class="card tile"><span class="tile-label">💧 Humidity</span><span id="humidity" class="tile-value">--</span></div>
+        <div class="card tile"><span class="tile-label">🌬 Wind</span><span id="wind" class="tile-value">--</span><span id="wind-dir" class="tile-sub muted"></span></div>
+        <div class="card tile"><span class="tile-label">☀ UV index</span><span id="uv" class="tile-value">--</span><span id="uv-label" class="tile-sub muted"></span></div>
+        <div class="card tile"><span class="tile-label">⏲ Pressure</span><span id="pressure" class="tile-value">--</span><span class="tile-sub muted">hPa</span></div>
+        <div class="card tile"><span class="tile-label">🌅 Sunrise</span><span id="sunrise" class="tile-value">--</span></div>
+        <div class="card tile"><span class="tile-label">🌇 Sunset</span><span id="sunset" class="tile-value">--</span></div>
+      </section>
+
+      <section class="card hourly-card">
+        <h2>Next 24 hours</h2>
+        <div id="hourly" class="hourly"></div>
+      </section>
+
+      <section class="card daily-card">
+        <h2>7-day forecast</h2>
+        <ul id="daily" class="daily"></ul>
+      </section>
+    </main>
+
+    <footer class="footer muted">Data from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
